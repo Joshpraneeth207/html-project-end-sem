@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Activity Hub - Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-heading">
+  <h1>Activity Hub</h1>
+</div>
+
+<div class="login-section">
+  <div class="login-card">
+    <h2>Login</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+    <p id="error"></p>
+  </div>
+</div>
+
+<script>
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if (user === "student" && pass === "1234") {
+        sessionStorage.setItem("role", "student");
+        window.location.href = "student-dashboard.html";
+    } 
+    else if (user === "admin" && pass === "admin123") {
+        sessionStorage.setItem("role", "admin");
+        window.location.href = "admin-dashboard.html";
+    } 
+    else {
+        document.getElementById("error").innerText = "Invalid username or password";
+    }
+}
+</script>
+
+</body>
+</html>

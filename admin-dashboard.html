@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<script>
+if (sessionStorage.getItem("role") !== "admin") {
+    window.location.href = "index.html";
+}
+</script>
+
+<div class="layout">
+
+  <div class="sidebar">
+    <h2>Activity Hub</h2>
+    <a href="#">Dashboard</a>
+    <a href="#">Add Activity</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </div>
+
+  <div class="content">
+    <h1>Admin Dashboard</h1>
+
+    <div class="card" style="margin-bottom:30px;">
+      <h3>Add Activity</h3>
+      <input type="text" id="activity" placeholder="Enter Activity Name">
+      <button class="btn" onclick="addActivity()">Add Activity</button>
+    </div>
+
+    <h2>Added Activities</h2>
+    <div class="card-container" id="activityList"></div>
+  </div>
+
+</div>
+
+<script>
+function addActivity() {
+    let name = document.getElementById("activity").value.trim().toLowerCase();
+    if (name === "") return;
+
+    let imageMap = {
+        cricket: "images/cricket.jpg",
+        football: "images/football.jpg",
+        basketball: "images/Basketball.jpg",
+        badminton: "images/Badminton.jpg"
+    };
+
+    let activities = JSON.parse(localStorage.getItem("activities")) || [];
+
+    activities.push({
+        name: name.charAt(0).toUpperCase() + name.slice(1),
+        image: imageMap[name] || ""
+    });
+
+    localStorage.setItem("activities", JSON.stringify(activities));
+    document.getElementById("activity").value = "";
+    loadActivities();
+}
+
+function loadActivities() {
+    let activities = JSON.parse(localStorage.getItem("activities")) || [];
+    let box = document.getElementById("activityList");
+    box.innerHTML = "";
+
+    if (activities.length === 0) {
+        box.innerHTML = "<p>No activities added yet</p>";
+        return;
+    }
+
+    activities.forEach((a, index) => {
+        box.innerHTML += `
+          <div class="card">
+            <img src="${a.image}">
+            <h3>${a.name}</h3>
+            <button class="btn delete-btn" onclick="removeActivity(${index})">Remove</button>
+          </div>
+        `;
+    });
+}
+
+function removeActivity(index) {
+    let activities = JSON.parse(localStorage.getItem("activities")) || [];
+    activities.splice(index, 1);
+    localStorage.setItem("activities", JSON.stringify(activities));
+    loadActivities();
+}
+
+function logout() {
+    sessionStorage.clear();
+    window.location.href = "index.html";
+}
+
+loadActivities();
+</script>
+
+</body>
+</html>
